@@ -1,0 +1,26 @@
+version: "3.9"
+
+services:
+  smartshelf-frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.web
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - VITE_FASTAPI_URL=http://localhost:8000
+    depends_on:
+      - smartshelf-backend
+
+  smartshelf-backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      - SKU110K_DATASET_PATH=/datasets/sku110k
+    volumes:
+      - ./weights:/app/weights
+      - ./datasets:/datasets

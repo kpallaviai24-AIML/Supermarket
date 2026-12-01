@@ -1,0 +1,6 @@
+{
+  "name": "SmartShelf AI",
+  "description": "Intelligent Supermarket Shelf Product Detection and Out-of-Stock Monitoring System",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
